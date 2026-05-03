@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数秘 — 数字を読み解く</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0c0a;
+    --surface: #1e1a16;
+    --surface2: #2a2420;
+    --gold: #c9a96e;
+    --gold-light: #e8d0a0;
+    --gold-dim: #7a6040;
+    --text: #f0ead8;
+    --text-dim: #8a8070;
+    --accent: #8b5e3c;
+    --line: rgba(201,169,110,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 20%, rgba(201,169,110,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(139,94,60,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header {
+    text-align: center;
+    padding: 60px 0 50px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.2s;
+  }
+
+  .header-sub {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 800;
+    color: var(--gold-light);
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 36px 0;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.4s;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .divider-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+  }
+
+  .form-section {
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.6s;
+  }
+
+  .form-group { margin-bottom: 24px; }
+
+  label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  input[type="text"], input[type="date"] {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 14px 18px;
+    color: var(--text);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  input:focus { border-color: var(--gold-dim); }
+  input::placeholder { color: var(--text-dim); opacity: 0.5; }
+
+  .btn-calculate {
+    width: 100%;
+    padding: 18px;
+    background: transparent;
+    border: 1px solid var(--gold-dim);
+    border-radius: 4px;
+    color: var(--gold);
+    font-family: 'Shippori Mincho', serif;
+    font-size: 16px;
+    letter-spacing: 0.3em;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 8px;
+  }
+
+  .btn-calculate:hover {
+    background: rgba(201,169,110,0.08);
+    border-color: var(--gold);
+  }
+
+  .results { display: none; opacity: 0; animation: fadeUp 0.8s ease forwards; }
+  .results.show { display: block; }
+
+  .result-header {
+    text-align: center;
+    padding: 40px 0 28px;
+  }
+
+  .result-name {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 26px;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+    letter-spacing: 0.15em;
+  }
+
+  .result-date {
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+  }
+
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 28px 0;
+  }
+
+  @media (max-width: 500px) {
+    .numbers-grid { grid-template-columns: 1fr; }
+  }
+
+  .number-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .number-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  }
+
+  .number-card-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    margin-bottom: 8px;
+  }
+
+  .number-card-value {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .number-card-desc {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .grid-section { margin: 36px 0; }
+
+  .section-title {
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    color: var(--gold-dim);
+    text-align: center;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .digits-row {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    margin-bottom: 24px;
+  }
+
+  .birthday-grid-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .birthday-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 72px);
+    grid-template-rows: repeat(3, 72px);
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .grid-cell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .grid-cell.active {
+    border-color: rgba(201,169,110,0.4);
+    background: var(--surface2);
+  }
+
+  .grid-cell-number {
+    font-size: 10px;
+    color: var(--text-dim);
+    position: absolute;
+    top: 5px;
+    left: 7px;
+    opacity: 0.5;
+  }
+
+  .grid-cell-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    justify-content: center;
+    padding: 4px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.85;
+  }
+
+  .dot.extra { background: var(--accent); opacity: 0.7; }
+
+  .lines-info { flex: 1; min-width: 200px; }
+
+  .line-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .line-item:last-child { border-bottom: none; }
+
+  .line-label {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  .line-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .line-item.inactive .line-label { color: var(--text-dim); opacity: 0.3; }
+  .line-item.inactive .line-desc { opacity: 0.25; }
+
+  .reset-btn {
+    display: block;
+    margin: 40px auto 0;
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    opacity: 0.4;
+    transition: opacity 0.3s;
+  }
+
+  .reset-btn:hover { opacity: 0.8; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-sub">Numerology</div>
+    <h1>数字を読み解く</h1>
+  </div>
+
+  <div class="divider"><div class="divider-dot"></div></div>
+
+  <div class="form-section" id="formSection">
+    <div class="form-group">
+      <label>生年月日</label>
+      <input type="date" id="birthdate" />
+    </div>
+    <div class="form-group">
+      <label>名前（ローマ字）</label>
+      <input type="text" id="firstName" placeholder="例：SHINOBU" />
+    </div>
+    <button class="btn-calculate" onclick="calculate()">数字を読み解く</button>
+  </div>
+
+  <div class="results" id="results">
+    <div class="result-header">
+      <div class="result-name" id="resultName"></div>
+      <div class="result-date" id="resultDate"></div>
+    </div>
+
+    <div class="numbers-grid" id="numbersGrid"></div>
+
+    <div class="divider"><div class="divider-dot"></div></div>
+
+    <div class="grid-section">
+      <div class="section-title">生年月日のマトリクス</div>
+      <div class="digits-row" id="digitsRow"></div>
+      <div class="birthday-grid-wrap">
+        <div class="birthday-grid" id="birthdayGrid"></div>
+        <div class="lines-info" id="linesInfo"></div>
+      </div>
+    </div>
+
+    <button class="reset-btn" onclick="reset()">最初からやり直す</button>
+  </div>
+
+</div>
+
+<script>
+const hebrewMap = {
+  A:1, I:1, Q:1, J:1, Y:1,
+  B:2, K:2, R:2,
+  C:3, G:3, L:3, S:3,
+  D:4, M:4, T:4,
+  E:5, H:5, N:5,
+  U:6, V:6, W:6, X:6,
+  O:7, Z:7,
+  F:8, P:8
+};
+
+const numberMeanings = {
+  1:  { keywords: '積極性・自主性・言語力・先駆性', color: '#c9876e' },
+  2:  { keywords: '感受性・共感力・協調性・直感', color: '#c9a96e' },
+  3:  { keywords: '創造力・表現力・ひらめき・喜び', color: '#c9c96e' },
+  4:  { keywords: '安定・忍耐力・誠実さ・構築力', color: '#8ec96e' },
+  5:  { keywords: '自由・適応力・冒険心・影響力', color: '#6ec9b8' },
+  6:  { keywords: '愛情・責任感・調和・癒しの力', color: '#6e9ec9' },
+  7:  { keywords: '内省力・直感・分析力・精神性', color: '#9e6ec9' },
+  8:  { keywords: '実行力・豊かさ・現実化・判断力', color: '#c96e9e' },
+  9:  { keywords: '普遍的愛・手放す力・完成・包容力', color: '#c96e6e' },
+  11: { keywords: '高い直感・霊感・啓発力・橋渡し', color: '#e8d0a0' },
+  22: { keywords: '大きなビジョン・建設力・現実化', color: '#e8d0a0' },
+  33: { keywords: '無条件の愛・奉仕・高次の表現', color: '#e8d0a0' }
+};
+
+const lines = [
+  { nums: [1,2,3], label: '思考のライン', desc: '論理的に物事を伝えるのが上手。知恵を整理して他者の役に立てる' },
+  { nums: [4,5,6], label: '意欲のライン', desc: '家族運に恵まれる。成長と変化を通じて人と社会をより良くする' },
+  { nums: [7,8,9], label: '実行のライン', desc: '行動力はあるが現代社会ではストレスを感じやすい。動いて道を切り拓く' },
+  { nums: [1,4,7], label: '知力体力のライン', desc: '音楽または運動好き。現実の基盤を整え物事を形にする。行動で現実を動かす' },
+  { nums: [2,5,8], label: '感受性のライン', desc: '思いやりや体力を使う仕事が向く。人と人をつなぎ愛情と安心を広げる' },
+  { nums: [3,6,9], label: '知性のライン', desc: '理数系。合理的に物事を判断し伝える。感性と想像を通して人に影響を与える' },
+  { nums: [1,5,9], label: '決意のライン', desc: '困難にひるまず仕事を遂行。行動と変化を通じて世界を広げる。自分らしさを世界に示す' },
+  { nums: [3,5,7], label: '意欲の斜めライン', desc: 'ひらめき・発想力・感受性が強い。自由な探究心で新しい視点を広げる。変化を楽しみ人に新しい風を運ぶ' },
+];
+
+function reduce(n) {
+  if (n === 11 || n === 22 || n === 33) return n;
+  if (n < 10) return n;
+  return reduce(String(n).split('').reduce((a,b) => a + parseInt(b), 0));
+}
+
+function calcDestiny(dateStr) {
+  const sum = dateStr.replace(/-/g,'').split('').reduce((a,b) => a+parseInt(b), 0);
+  return reduce(sum);
+}
+
+function calcFate(dateStr) {
+  return parseInt(dateStr.split('-')[2]);
+}
+
+function calcMission(dateStr) {
+  const p = dateStr.split('-');
+  return reduce(parseInt(p[1]) + parseInt(p[2]));
+}
+
+function calcMask(name) {
+  const val = name.toUpperCase().replace(/[^A-Z]/g,'').split('').reduce((a,c) => a+(hebrewMap[c]||0), 0);
+  return reduce(val);
+}
+
+function getBirthdayDigits(dateStr) {
+  return dateStr.replace(/-/g,'').split('').map(Number).filter(d => d !== 0);
+}
+
+let userData = {};
+
+function calculate() {
+  const dateVal = document.getElementById('birthdate').value;
+  const firstName = document.getElementById('firstName').value.trim();
+
+  if (!dateVal || !firstName) {
+    alert('生年月日と名前を入力してください');
+    return;
+  }
+
+  userData = {
+    dateVal,
+    firstName,
+    destiny: calcDestiny(dateVal),
+    fate: calcFate(dateVal),
+    mission: calcMission(dateVal),
+    mask: calcMask(firstName),
+    digits: getBirthdayDigits(dateVal)
+  };
+
+  renderResults();
+}
+
+function renderResults() {
+  const { dateVal, firstName, destiny, fate, mission, mask, digits } = userData;
+
+  document.getElementById('resultName').textContent = firstName;
+  const d = new Date(dateVal);
+  document.getElementById('resultDate').textContent =
+    `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+
+  const m = n => numberMeanings[n] || numberMeanings[1];
+
+  document.getElementById('numbersGrid').innerHTML = `
+    <div class="number-card">
+      <div class="number-card-label">運命数</div>
+      <div class="number-card-value" style="color:${m(destiny).color}">${destiny}</div>
+      <div class="number-card-desc">${m(destiny).keywords}</div>
+    </div>
+    <div class="number-card">
+      <div class="number-card-label">宿命数</div>
+      <div class="number-card-value" style="color:${m(reduce(fate)).color}">${fate}</div>
+      <div class="number-card-desc">${m(reduce(fate)).keywords}</div>
+    </div>
+    <div class="number-card">
+      <div class="number-card-label">使命数</div>
+      <div class="number-card-value" style="color:${m(mission).color}">${mission}</div>
+      <div class="number-card-desc">${m(mission).keywords}</div>
+    </div>
+    <div class="number-card">
+      <div class="number-card-label">仮面数</div>
+      <div class="number-card-value" style="color:${m(mask).color}">${mask}</div>
+      <div class="number-card-desc">${m(mask).keywords}</div>
+    </div>
+  `;
+
+  const cellData = {};
+  digits.forEach(d => { if(d>=1&&d<=9) cellData[d]=(cellData[d]||0)+1; });
+
+  document.getElementById('digitsRow').textContent = `使用する数字：${digits.join(' · ')}`;
+
+  const gridEl = document.getElementById('birthdayGrid');
+  gridEl.innerHTML = '';
+  [1,2,3,4,5,6,7,8,9].forEach(num => {
+    const cell = document.createElement('div');
+    cell.className = 'grid-cell' + (cellData[num] ? ' active' : '');
+    const lbl = document.createElement('div');
+    lbl.className = 'grid-cell-number';
+    lbl.textContent = num;
+    cell.appendChild(lbl);
+    if (cellData[num]) {
+      const dots = document.createElement('div');
+      dots.className = 'grid-cell-dots';
+      for (let i = 0; i < cellData[num]; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (i >= 1 ? ' extra' : '');
+        dots.appendChild(dot);
+      }
+      cell.appendChild(dots);
+    }
+    gridEl.appendChild(cell);
+  });
+
+  const presentNums = new Set(Object.keys(cellData).map(Number));
+  const linesEl = document.getElementById('linesInfo');
+  linesEl.innerHTML = '';
+  lines.forEach(l => {
+    const isActive = l.nums.every(n => presentNums.has(n));
+    const item = document.createElement('div');
+    item.className = 'line-item' + (isActive ? '' : ' inactive');
+    item.innerHTML = `
+      <div class="line-label">${l.nums.join('・')} ${l.label}</div>
+      <div class="line-desc">${l.desc}</div>
+    `;
+    linesEl.appendChild(item);
+  });
+
+  document.getElementById('results').classList.add('show');
+  document.getElementById('formSection').style.display = 'none';
+}
+
+function reset() {
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('formSection').style.display = 'block';
+  document.getElementById('birthdate').value = '';
+  document.getElementById('firstName').value = '';
+  userData = {};
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
