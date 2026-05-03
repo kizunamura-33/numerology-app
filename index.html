@@ -14,9 +14,10 @@
     --gold-light: #e8d0a0;
     --gold-dim: #7a6040;
     --text: #f0ead8;
-    --text-dim: #8a8070;
+    --text-dim: #b0a898;
     --accent: #8b5e3c;
     --line: rgba(201,169,110,0.15);
+    --line-bright: rgba(201,169,110,0.3);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -33,7 +34,7 @@
     content: '';
     position: fixed;
     inset: 0;
-    background: 
+    background:
       radial-gradient(ellipse at 20% 20%, rgba(201,169,110,0.04) 0%, transparent 60%),
       radial-gradient(ellipse at 80% 80%, rgba(139,94,60,0.06) 0%, transparent 60%);
     pointer-events: none;
@@ -41,13 +42,14 @@
   }
 
   .container {
-    max-width: 760px;
+    max-width: 780px;
     margin: 0 auto;
     padding: 40px 24px 80px;
     position: relative;
     z-index: 1;
   }
 
+  /* Header */
   .header {
     text-align: center;
     padding: 60px 0 50px;
@@ -77,8 +79,6 @@
     align-items: center;
     gap: 16px;
     margin: 36px 0;
-    opacity: 0;
-    animation: fadeUp 1s ease forwards 0.4s;
   }
 
   .divider::before, .divider::after {
@@ -95,9 +95,10 @@
     background: var(--gold-dim);
   }
 
+  /* Form */
   .form-section {
     opacity: 0;
-    animation: fadeUp 1s ease forwards 0.6s;
+    animation: fadeUp 1s ease forwards 0.5s;
   }
 
   .form-group { margin-bottom: 24px; }
@@ -147,6 +148,7 @@
     border-color: var(--gold);
   }
 
+  /* Results */
   .results { display: none; opacity: 0; animation: fadeUp 0.8s ease forwards; }
   .results.show { display: block; }
 
@@ -157,7 +159,7 @@
 
   .result-name {
     font-family: 'Shippori Mincho', serif;
-    font-size: 26px;
+    font-size: 28px;
     color: var(--gold-light);
     margin-bottom: 6px;
     letter-spacing: 0.15em;
@@ -169,6 +171,7 @@
     letter-spacing: 0.2em;
   }
 
+  /* Numbers grid */
   .numbers-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -201,7 +204,7 @@
     font-size: 10px;
     letter-spacing: 0.3em;
     color: var(--gold-dim);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .number-card-value {
@@ -209,16 +212,36 @@
     font-size: 44px;
     font-weight: 800;
     line-height: 1;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 
-  .number-card-desc {
+  .number-card-keywords {
     font-size: 11px;
-    color: var(--text-dim);
-    line-height: 1.7;
+    color: var(--gold-dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
   }
 
-  .grid-section { margin: 36px 0; }
+  .number-card-detail {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.8;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+
+  .number-card-detail-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--gold-dim);
+    margin-bottom: 5px;
+    margin-top: 10px;
+  }
+
+  .number-card-detail-label:first-child { margin-top: 0; }
+
+  /* Birthday grid section */
+  .grid-section { margin: 40px 0; }
 
   .section-title {
     font-size: 11px;
@@ -234,7 +257,7 @@
     font-size: 12px;
     color: var(--text-dim);
     letter-spacing: 0.15em;
-    margin-bottom: 24px;
+    margin-bottom: 28px;
   }
 
   .birthday-grid-wrap {
@@ -245,10 +268,11 @@
     flex-wrap: wrap;
   }
 
+  /* Grid: columns are 1-2-3, 4-5-6, 7-8-9 (top to bottom per column) */
   .birthday-grid {
     display: grid;
-    grid-template-columns: repeat(3, 72px);
-    grid-template-rows: repeat(3, 72px);
+    grid-template-columns: repeat(3, 76px);
+    grid-template-rows: repeat(3, 76px);
     gap: 4px;
     flex-shrink: 0;
   }
@@ -265,7 +289,7 @@
   }
 
   .grid-cell.active {
-    border-color: rgba(201,169,110,0.4);
+    border-color: rgba(201,169,110,0.45);
     background: var(--surface2);
   }
 
@@ -275,7 +299,7 @@
     position: absolute;
     top: 5px;
     left: 7px;
-    opacity: 0.5;
+    opacity: 0.6;
   }
 
   .grid-cell-dots {
@@ -283,43 +307,114 @@
     flex-wrap: wrap;
     gap: 3px;
     justify-content: center;
-    padding: 4px;
+    padding: 6px;
   }
 
   .dot {
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
     background: var(--gold);
-    opacity: 0.85;
+    opacity: 0.9;
   }
 
-  .dot.extra { background: var(--accent); opacity: 0.7; }
+  .dot.extra { background: var(--accent); opacity: 0.75; }
 
-  .lines-info { flex: 1; min-width: 200px; }
+  /* Lines */
+  .lines-info { flex: 1; min-width: 220px; }
+
+  .lines-title {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
 
   .line-item {
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line-bright);
+    border-left: 2px solid transparent;
+    border-radius: 0 4px 4px 0;
   }
 
   .line-item:last-child { border-bottom: none; }
 
+  .line-item.active-line {
+    border-left-color: var(--gold);
+    background: rgba(201,169,110,0.06);
+  }
+
   .line-label {
-    font-size: 11px;
-    color: var(--gold);
-    letter-spacing: 0.1em;
-    margin-bottom: 4px;
+    font-size: 12px;
+    color: #8a8070;
+    letter-spacing: 0.08em;
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+
+  .line-item.active-line .line-label {
+    color: var(--gold-light);
   }
 
   .line-desc {
     font-size: 12px;
-    color: var(--text-dim);
-    line-height: 1.7;
+    color: #c8bfb0;
+    line-height: 1.75;
   }
 
-  .line-item.inactive .line-label { color: var(--text-dim); opacity: 0.3; }
-  .line-item.inactive .line-desc { opacity: 0.25; }
+  .line-item.active-line .line-desc {
+    color: #f0ead8;
+  }
+
+  /* Number traits section */
+  .traits-section {
+    margin: 40px 0;
+  }
+
+  .traits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 560px) {
+    .traits-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .trait-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 14px 16px;
+  }
+
+  .trait-card.highlighted {
+    border-color: rgba(201,169,110,0.5);
+    border-width: 2px;
+    background: var(--surface2);
+  }
+
+  .trait-num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .trait-count {
+    font-size: 10px;
+    color: var(--gold-dim);
+    letter-spacing: 0.2em;
+    margin-bottom: 6px;
+  }
+
+  .trait-text {
+    font-size: 11px;
+    color: #c8bfb0;
+    line-height: 1.7;
+  }
 
   .reset-btn {
     display: block;
@@ -376,6 +471,7 @@
 
     <div class="divider"><div class="divider-dot"></div></div>
 
+    <!-- Birthday matrix -->
     <div class="grid-section">
       <div class="section-title">生年月日のマトリクス</div>
       <div class="digits-row" id="digitsRow"></div>
@@ -383,6 +479,14 @@
         <div class="birthday-grid" id="birthdayGrid"></div>
         <div class="lines-info" id="linesInfo"></div>
       </div>
+    </div>
+
+    <div class="divider"><div class="divider-dot"></div></div>
+
+    <!-- Number traits -->
+    <div class="traits-section">
+      <div class="section-title">数字の特性</div>
+      <div class="traits-grid" id="traitsGrid"></div>
     </div>
 
     <button class="reset-btn" onclick="reset()">最初からやり直す</button>
@@ -402,19 +506,69 @@ const hebrewMap = {
   F:8, P:8
 };
 
-const numberMeanings = {
-  1:  { keywords: '積極性・自主性・言語力・先駆性', color: '#c9876e' },
-  2:  { keywords: '感受性・共感力・協調性・直感', color: '#c9a96e' },
-  3:  { keywords: '創造力・表現力・ひらめき・喜び', color: '#c9c96e' },
-  4:  { keywords: '安定・忍耐力・誠実さ・構築力', color: '#8ec96e' },
-  5:  { keywords: '自由・適応力・冒険心・影響力', color: '#6ec9b8' },
-  6:  { keywords: '愛情・責任感・調和・癒しの力', color: '#6e9ec9' },
-  7:  { keywords: '内省力・直感・分析力・精神性', color: '#9e6ec9' },
-  8:  { keywords: '実行力・豊かさ・現実化・判断力', color: '#c96e9e' },
-  9:  { keywords: '普遍的愛・手放す力・完成・包容力', color: '#c96e6e' },
-  11: { keywords: '高い直感・霊感・啓発力・橋渡し', color: '#e8d0a0' },
-  22: { keywords: '大きなビジョン・建設力・現実化', color: '#e8d0a0' },
-  33: { keywords: '無条件の愛・奉仕・高次の表現', color: '#e8d0a0' }
+const numColors = {
+  1:'#c9876e', 2:'#c9a96e', 3:'#c9c96e', 4:'#8ec96e',
+  5:'#6ec9b8', 6:'#6e9ec9', 7:'#9e6ec9', 8:'#c96e9e',
+  9:'#c96e6e', 11:'#e8d0a0', 22:'#e8d0a0', 33:'#e8d0a0'
+};
+
+// Number traits when appearing multiple times in matrix
+const numTraits = {
+  1: { label: '１', text: '言語力・自主性・積極性。あればあるほど言葉で人を動かす力が強い。先頭に立つ意志がある。' },
+  2: { label: '２', text: '感受性・共感力・協調性。感情のアンテナが鋭く、人の本音を察知する。繊細さが才能。' },
+  3: { label: '３', text: '創造力・ひらめき・表現力。アイデアが湧き出る。話す・書く・作る力で人を楽しませる。' },
+  4: { label: '４', text: '安定・誠実・忍耐力。地道に積み上げる力。約束を守り、信頼される基盤をつくる。' },
+  5: { label: '５', text: '自由・適応力・変化への親和性。どんな環境にもなじむ柔軟さ。人や情報をつなぐ力。' },
+  6: { label: '６', text: '愛情・責任感・調和。場を整え人を癒す力。家族や仲間への深い献身。' },
+  7: { label: '７', text: '内省力・直感・精神性。見えないものを感じ取る。深く考え、本質を掴む力。' },
+  8: { label: '８', text: '実行力・判断力・豊かさへの意志。現実を動かす力。物事を形にするエネルギー。' },
+  9: { label: '９', text: '包容力・完成・手放す力。大きな愛で人を受け入れる。経験を知恵に変える。' },
+};
+
+// Detailed readings per number type
+const destinyDetail = {
+  1:  { essence: '自分の意志で道を切り拓くことがこの人生のテーマ。他者の期待より自分の内側の声を信じることを学ぶ。', talent: '言語化力と先駆性。まだ世界に存在しない何かを最初に始める力が眠っている。' },
+  2:  { essence: '深くつながり、調和をもたらすことがテーマ。感受性という才能を恐れず使いこなすことを学ぶ。', talent: '人の本音を察する直感と、対立を橋渡しする調停力。誰も気づかない細部を見抜く力。' },
+  3:  { essence: '自分を表現し続けることがテーマ。完璧でなくても発信し、喜びを広げることを学ぶ。', talent: 'ひらめきと創造力。言葉・アート・ユーモアで人の心を動かす力が眠っている。' },
+  4:  { essence: '揺るぎない土台をつくることがテーマ。変化の中でも自分軸を保つことを学ぶ。', talent: '構築力と誠実さ。コツコツと積み上げ、長く信頼される何かを作る力が眠っている。' },
+  5:  { essence: '自由とは何かを身をもって知ることがテーマ。逃げる自由でなく、自分を生きる自由を手に入れる。', talent: '適応力と影響力。多様な経験から生まれる視野の広さと、人を動かす言葉の力。' },
+  6:  { essence: '自己愛から始まる愛を学ぶ人生。自分を満たすことが、他者への本当の愛の源になる。', talent: '癒しの力と調和感覚。場を整え、人の心を安心させる天性の力が眠っている。' },
+  7:  { essence: '信じることを学ぶ人生。自分の直感を信頼し、孤独の中で育む知恵を世界に開いていく。', talent: '洞察力と精神性。表面の下にある本質を見抜き、深い問いで人を変える力。' },
+  8:  { essence: '真の豊かさとは何かを問い続ける人生。物質と精神、どちらも手放さず統合することが課題。', talent: '現実化力とリーダーシップ。大きなものを動かし、夢を現実に変換するエネルギー。' },
+  9:  { essence: '手放すことで次が開く人生。執着を解くたびに新しいステージへ進む。', talent: '普遍的愛と包容力。傷ついた経験さえ知恵に変え、人類への贈りものにできる力。' },
+  11: { essence: '見えない世界と見える世界をつなぐ橋として生きることがテーマ。感受性の高さが使命。', talent: '高い直感と啓発力。時代のインスピレーションを受け取り、人々に光を届ける力。' },
+  22: { essence: '大きなビジョンを地に足をつけて実現することがテーマ。個人の夢を超えた使命がある。', talent: '夢を現実に変換する建設力。精神と物質を統合し、多くの人に影響を与える何かを作る力。' },
+  33: { essence: '愛そのものを体現して生きることがテーマ。存在することで人が自然と動き出す。', talent: '無条件の愛と高次の表現。理論でなく在り方で人を変える、最も深い影響力。' },
+};
+
+const fateDetail = {
+  1:  '言語・発信・リーダーシップに関わる仕事や役割が向く。自分の考えを言葉にして伝える場で輝く。',
+  2:  'カウンセリング・サポート・調整役で才能を発揮。一対一で深くつながる場が得意分野。',
+  3:  '表現・創造・エンターテインメントが得意。話す・書く・作る領域で力が開花する。',
+  4:  '管理・運営・職人的な仕事が向く。仕組みをつくり、コツコツ積み上げる継続力が強み。',
+  5:  '営業・旅・メディア・多様な人との仕事で才能が開く。変化の多い環境で輝く。',
+  6:  '教育・医療・美・家庭に関わる仕事が向く。場を整え、人を育てることが得意分野。',
+  7:  '研究・哲学・心理・専門職で力を発揮。深く一つのことを探求する仕事が向いている。',
+  8:  'ビジネス・経営・指導者的な役割が向く。数字や現実を動かす仕事で才能が開花する。',
+  9:  '芸術・人道的活動・精神的なリーダーシップが得意分野。広く人類に貢献する役割。',
+  11: '直感と感受性を使う仕事が向く。カウンセリング・ヒーリング・クリエイティブ領域で輝く。',
+  22: '大きなプロジェクト・組織づくり・社会的インパクトのある仕事が得意分野。',
+  33: '教える・癒す・愛を伝える仕事が向く。存在そのものが場を変える力がある。',
+};
+
+const missionDetail = {
+  1:  { goal: '自分の言葉と行動で先頭に立ち、新しい道を示すこと。独立・発信・創始が鍵。', challenge: '承認を求めすぎず、誰も見ていなくても動き続けること。孤独を恐れないこと。' },
+  2:  { goal: '対話・調停・サポートを通じて人と人をつなぎ、安心の場をつくること。', challenge: '自分を犠牲にせず、境界線を持つこと。「NO」を言える自分を育てること。' },
+  3:  { goal: '創造し、表現し、喜びを広げること。人の心に光を届けるコンテンツや体験を作ること。', challenge: '完璧主義を手放し、未完成でも出し続けること。批判を恐れないこと。' },
+  4:  { goal: '安定した基盤・仕組み・信頼できる何かを社会に提供すること。', challenge: '変化を拒まないこと。柔軟性を保ちながら、固定観念を解いていくこと。' },
+  5:  { goal: '多様な経験を通じて視野を広げ、人や文化をつなぐ橋になること。', challenge: '刺激への依存を超え、深く一つのことと向き合う時間を持つこと。' },
+  6:  { goal: '愛と調和を広げ、人が安心して成長できる場をつくること。', challenge: '他者への奉仕より先に自分を満たすこと。自己犠牲を愛と混同しないこと。' },
+  7:  { goal: '深い探求と内省を通じて得た知恵を、世界に開いていくこと。', challenge: '知識を蓄えるだけでなく、外に出してアウトプットすること。人を信じること。' },
+  8:  { goal: '力と豊かさを循環させ、多くの人が豊かになれる現実をつくること。', challenge: '支配やコントロールを手放し、委ねることを学ぶこと。弱さを見せられること。' },
+  9:  { goal: '執着を手放し、普遍的な愛で人類に貢献すること。自分の経験を人の役に立てること。', challenge: '自己犠牲ではなく、自分が満たされた状態で与えること。過去を手放すこと。' },
+  11: { goal: '直感と感受性を磨き、人々に気づきとインスピレーションをもたらすこと。', challenge: '感受性の高さに押しつぶされず、自分を守りながら使いこなすこと。' },
+  22: { goal: '大きなビジョンを現実に落とし込み、多くの人に影響を与える何かを建設すること。', challenge: '完璧主義と規模の大きさへのプレッシャーを超え、小さな一歩を踏み出すこと。' },
+  33: { goal: '愛を体現して生きること。教え・癒し・表現を通じて世界に愛を広げること。', challenge: '自己犠牲と愛を区別すること。自分の内側が満たされていることを前提にすること。' },
 };
 
 const lines = [
@@ -431,7 +585,7 @@ const lines = [
 function reduce(n) {
   if (n === 11 || n === 22 || n === 33) return n;
   if (n < 10) return n;
-  return reduce(String(n).split('').reduce((a,b) => a + parseInt(b), 0));
+  return reduce(String(n).split('').reduce((a,b) => a+parseInt(b), 0));
 }
 
 function calcDestiny(dateStr) {
@@ -462,98 +616,165 @@ let userData = {};
 function calculate() {
   const dateVal = document.getElementById('birthdate').value;
   const firstName = document.getElementById('firstName').value.trim();
-
-  if (!dateVal || !firstName) {
-    alert('生年月日と名前を入力してください');
-    return;
-  }
+  if (!dateVal || !firstName) { alert('生年月日と名前を入力してください'); return; }
 
   userData = {
-    dateVal,
-    firstName,
+    dateVal, firstName,
     destiny: calcDestiny(dateVal),
     fate: calcFate(dateVal),
     mission: calcMission(dateVal),
     mask: calcMask(firstName),
     digits: getBirthdayDigits(dateVal)
   };
-
   renderResults();
 }
 
 function renderResults() {
   const { dateVal, firstName, destiny, fate, mission, mask, digits } = userData;
+  const fateR = reduce(fate);
 
+  // Header
   document.getElementById('resultName').textContent = firstName;
   const d = new Date(dateVal);
   document.getElementById('resultDate').textContent =
     `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
 
-  const m = n => numberMeanings[n] || numberMeanings[1];
+  // Number cards
+  const dd = destinyDetail[destiny] || destinyDetail[1];
+  const fd = fateDetail[fateR] || fateDetail[1];
+  const md = missionDetail[mission] || missionDetail[1];
 
   document.getElementById('numbersGrid').innerHTML = `
     <div class="number-card">
       <div class="number-card-label">運命数</div>
-      <div class="number-card-value" style="color:${m(destiny).color}">${destiny}</div>
-      <div class="number-card-desc">${m(destiny).keywords}</div>
+      <div class="number-card-value" style="color:${numColors[destiny]||'#c9a96e'}">${destiny}</div>
+      <div class="number-card-keywords">本質・人生のテーマ</div>
+      <div class="number-card-detail">
+        <div class="number-card-detail-label">本質</div>
+        ${dd.essence}
+        <div class="number-card-detail-label">隠れた才能</div>
+        ${dd.talent}
+      </div>
     </div>
     <div class="number-card">
       <div class="number-card-label">宿命数</div>
-      <div class="number-card-value" style="color:${m(reduce(fate)).color}">${fate}</div>
-      <div class="number-card-desc">${m(reduce(fate)).keywords}</div>
+      <div class="number-card-value" style="color:${numColors[fateR]||'#c9a96e'}">${fate}</div>
+      <div class="number-card-keywords">生まれ持った力・得意分野</div>
+      <div class="number-card-detail">
+        <div class="number-card-detail-label">得意分野</div>
+        ${fd}
+      </div>
     </div>
     <div class="number-card">
       <div class="number-card-label">使命数</div>
-      <div class="number-card-value" style="color:${m(mission).color}">${mission}</div>
-      <div class="number-card-desc">${m(mission).keywords}</div>
+      <div class="number-card-value" style="color:${numColors[mission]||'#c9a96e'}">${mission}</div>
+      <div class="number-card-keywords">目標・課題</div>
+      <div class="number-card-detail">
+        <div class="number-card-detail-label">目標</div>
+        ${md.goal}
+        <div class="number-card-detail-label">課題</div>
+        ${md.challenge}
+      </div>
     </div>
     <div class="number-card">
       <div class="number-card-label">仮面数</div>
-      <div class="number-card-value" style="color:${m(mask).color}">${mask}</div>
-      <div class="number-card-desc">${m(mask).keywords}</div>
+      <div class="number-card-value" style="color:${numColors[mask]||'#c9a96e'}">${mask}</div>
+      <div class="number-card-keywords">他者から見えるあなた</div>
+      <div class="number-card-detail">
+        初対面で人が感じる印象。内側の本質とのギャップが、その人固有の魅力になる。
+      </div>
     </div>
   `;
 
+  // Build cell data
   const cellData = {};
   digits.forEach(d => { if(d>=1&&d<=9) cellData[d]=(cellData[d]||0)+1; });
 
   document.getElementById('digitsRow').textContent = `使用する数字：${digits.join(' · ')}`;
 
+  // Grid — correct layout: col1=[1,2,3], col2=[4,5,6], col3=[7,8,9]
+  // Table-based grid: rows=top-to-bottom, cols=left-to-right
+  // Layout: col1=[1,2,3], col2=[4,5,6], col3=[7,8,9]
   const gridEl = document.getElementById('birthdayGrid');
   gridEl.innerHTML = '';
-  [1,2,3,4,5,6,7,8,9].forEach(num => {
-    const cell = document.createElement('div');
-    cell.className = 'grid-cell' + (cellData[num] ? ' active' : '');
-    const lbl = document.createElement('div');
-    lbl.className = 'grid-cell-number';
-    lbl.textContent = num;
-    cell.appendChild(lbl);
-    if (cellData[num]) {
-      const dots = document.createElement('div');
-      dots.className = 'grid-cell-dots';
-      for (let i = 0; i < cellData[num]; i++) {
-        const dot = document.createElement('div');
-        dot.className = 'dot' + (i >= 1 ? ' extra' : '');
-        dots.appendChild(dot);
+
+  // layout[row][col] = number
+  const layout = [
+    [1, 4, 7],
+    [2, 5, 8],
+    [3, 6, 9]
+  ];
+
+  const table = document.createElement('table');
+  table.style.cssText = 'border-collapse:separate;border-spacing:4px;flex-shrink:0;table-layout:fixed;width:282px;';
+
+  layout.forEach(row => {
+    const tr = document.createElement('tr');
+    row.forEach(num => {
+      const td = document.createElement('td');
+      td.style.cssText = `width:90px;height:90px;padding:0;vertical-align:middle;text-align:center;position:relative;border-radius:4px;border:1px solid ${cellData[num] ? 'rgba(201,169,110,0.45)' : 'rgba(201,169,110,0.15)'};background:${cellData[num] ? 'var(--surface2)' : 'var(--surface)'};`;
+
+      const lbl = document.createElement('div');
+      lbl.style.cssText = 'position:absolute;top:5px;left:7px;font-size:10px;color:var(--text-dim);opacity:0.6;';
+      lbl.textContent = num;
+      td.appendChild(lbl);
+
+      if (cellData[num]) {
+        const dots = document.createElement('div');
+        dots.style.cssText = 'display:flex;flex-wrap:wrap;gap:3px;justify-content:center;padding:6px;margin-top:8px;';
+        for (let i = 0; i < cellData[num]; i++) {
+          const dot = document.createElement('div');
+          dot.style.cssText = `width:11px;height:11px;border-radius:50%;background:${i===0?'var(--gold)':'var(--accent)'};opacity:${i===0?'0.9':'0.75'};`;
+          dots.appendChild(dot);
+        }
+        td.appendChild(dots);
       }
-      cell.appendChild(dots);
-    }
-    gridEl.appendChild(cell);
+
+      tr.appendChild(td);
+    });
+    table.appendChild(tr);
   });
 
+  gridEl.appendChild(table);
+
+  // Lines
   const presentNums = new Set(Object.keys(cellData).map(Number));
   const linesEl = document.getElementById('linesInfo');
-  linesEl.innerHTML = '';
+  linesEl.innerHTML = '<div class="lines-title">揃っているライン</div>';
   lines.forEach(l => {
     const isActive = l.nums.every(n => presentNums.has(n));
     const item = document.createElement('div');
-    item.className = 'line-item' + (isActive ? '' : ' inactive');
+    item.className = 'line-item' + (isActive ? ' active-line' : '');
     item.innerHTML = `
       <div class="line-label">${l.nums.join('・')} ${l.label}</div>
       <div class="line-desc">${l.desc}</div>
     `;
     linesEl.appendChild(item);
   });
+
+  // Traits — same layout as matrix: col1=[1,2,3], col2=[4,5,6], col3=[7,8,9]
+  const traitsEl = document.getElementById('traitsGrid');
+  traitsEl.innerHTML = '';
+  traitsEl.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,auto);gap:10px;margin-top:20px;';
+
+  // position map: num → [row, col]
+  const traitPos = { 1:[1,1],2:[2,1],3:[3,1], 4:[1,2],5:[2,2],6:[3,2], 7:[1,3],8:[2,3],9:[3,3] };
+
+  for (let n = 1; n <= 9; n++) {
+    const count = cellData[n] || 0;
+    const [row, col] = traitPos[n];
+    const card = document.createElement('div');
+    card.className = 'trait-card' + (count > 0 ? ' highlighted' : '');
+    card.style.gridRow = row;
+    card.style.gridColumn = col;
+    const t = numTraits[n];
+    card.innerHTML = `
+      <div class="trait-num" style="color:${count>0?(numColors[n]||'#c9a96e'):'rgba(201,169,110,0.35)'}">${t.label}</div>
+      ${count > 0 ? `<div class="trait-count">${count}個 / 強く現れる</div>` : '<div class="trait-count" style="opacity:0.4">不在</div>'}
+      <div class="trait-text">${t.text}</div>
+    `;
+    traitsEl.appendChild(card);
+  }
 
   document.getElementById('results').classList.add('show');
   document.getElementById('formSection').style.display = 'none';
